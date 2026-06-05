@@ -60,6 +60,12 @@
       transition: color .2s;
     }
     .nav-links a:hover { color: var(--lime); }
+    .nav-phone {
+      font-size: .78rem; font-weight: 500; letter-spacing: .04em;
+      color: var(--lime); text-decoration: none;
+      transition: color .2s;
+    }
+    .nav-phone:hover { color: #d9ff4a; }
     .nav-cta {
       font-family: 'DM Sans', sans-serif;
       font-size: .78rem; font-weight: 500; letter-spacing: .1em; text-transform: uppercase;
@@ -480,7 +486,7 @@
 
     /* ── RESPONSIVE ─────────────────────────── */
     @media (max-width: 900px) {
-      .nav-links, .nav-cta { display: none; }
+      .nav-links, .nav-cta, .nav-phone { display: none; }
       .hamburger { display: flex; }
       .about-grid, .contact-grid { grid-template-columns: 1fr; }
       .about-badge { right: 0; }
@@ -505,6 +511,7 @@
     <li><a href="#membership">Membership</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
+  <a href="tel:+918767540409" class="nav-phone">📞 +91 87675 40409</a>
   <a href="#contact" class="nav-cta">Book Now</a>
   <button class="hamburger" id="hamburger" aria-label="Menu">
     <span></span><span></span><span></span>
@@ -761,6 +768,14 @@
       </div>
 
       <div class="contact-detail">
+        <div class="contact-detail-icon">📞</div>
+        <div>
+          <div class="contact-detail-label">Call Us</div>
+          <div class="contact-detail-text"><a href="tel:+918767540409" style="color:var(--lime);text-decoration:none;font-weight:500;">+91 87675 40409</a><br>Available daily · 6:00 AM – 11:00 PM</div>
+        </div>
+      </div>
+
+      <div class="contact-detail">
         <div class="contact-detail-icon">📱</div>
         <div>
           <div class="contact-detail-label">Social</div>
@@ -781,37 +796,22 @@
     <div>
       <p style="font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--lime);margin-bottom:1.4rem;">45-Day Free Trial — Fill in Below</p>
       <form class="contact-form" onsubmit="handleSubmit(event)">
-        <div class="form-row">
-          <div class="form-group">
-            <label for="fname">First Name *</label>
-            <input type="text" id="fname" name="fname" placeholder="Rahul" required />
-          </div>
-          <div class="form-group">
-            <label for="lname">Last Name *</label>
-            <input type="text" id="lname" name="lname" placeholder="Sharma" required />
-          </div>
+        <div class="form-group">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" placeholder="Your name" />
         </div>
         <div class="form-group">
-          <label for="email">Email *</label>
-          <input type="email" id="email" name="email" placeholder="rahul@example.com" required />
-        </div>
-        <div class="form-group">
-          <label for="sport">Sport of Interest</label>
-          <select id="sport" name="sport">
-            <option value="">Select a sport…</option>
-            <option>Cricket</option>
-            <option>Football</option>
-            <option>Both</option>
-          </select>
+          <label for="phone">Contact Number *</label>
+          <input type="tel" id="phone" name="phone" placeholder="+91 98765 43210" required pattern="[0-9+\s\-]{7,15}" />
         </div>
         <div class="form-group">
           <label for="message">Message</label>
           <textarea id="message" name="message" placeholder="Tell us your preferred timing, group size, or any questions…"></textarea>
         </div>
-        <button type="submit" class="form-submit">Send Message →</button>
-        <div id="form-msg" style="font-size:.82rem;color:var(--lime);margin-top:.6rem;display:none;">
-          ✓ Thanks! We'll get back to you shortly.
-        </div>
+        <button type="submit" class="form-submit">📲 Send via WhatsApp →</button>
+        <p style="font-size:.72rem;color:var(--muted);margin-top:.6rem;letter-spacing:.04em;">
+          Clicking send will open WhatsApp with your details — we'll call you right back.
+        </p>
       </form>
     </div>
   </div>
@@ -830,6 +830,8 @@
     </ul>
   </div>
   <div class="footer-copy">
+    <a href="tel:+918767540409" style="color:var(--lime);text-decoration:none;font-weight:500;letter-spacing:.06em;">📞 +91 87675 40409</a>
+    &nbsp;·&nbsp;
     © 2026 Elite11 Sports Club, Bhugaon, Pune. All rights reserved.
   </div>
 </footer>
@@ -861,13 +863,21 @@
     el.style.transitionDelay = `${i * 0.08}s`;
   });
 
-  /* ── Form submit ── */
+  /* ── Form submit → WhatsApp redirect ── */
   function handleSubmit(e) {
     e.preventDefault();
-    const msg = document.getElementById('form-msg');
-    msg.style.display = 'block';
-    e.target.reset();
-    setTimeout(() => { msg.style.display = 'none'; }, 5000);
+    const name    = document.getElementById('name').value.trim();
+    const phone   = document.getElementById('phone').value.trim();
+    const message = document.getElementById('message').value.trim();
+
+    let text = `Hi Elite11! I'd like to book a slot.\n`;
+    if (name)    text += `*Name:* ${name}\n`;
+    text +=              `*My Number:* ${phone}\n`;
+    if (message) text += `*Message:* ${message}`;
+
+    const waNumber = '918767540409'; // your number without +
+    const waUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent(text)}`;
+    window.open(waUrl, '_blank');
   }
 
   /* ── Nav background on scroll ── */
